@@ -88,6 +88,19 @@ program by adding and removing courses.
 
 
 
+## Student GUI
+
+I used Java Swing to add a form for the Student class. To run it, open a terminal in the project folder with JDK 21 installed.
+
+```bash
+javac Student.java StudentGUI.java
+java StudentGUI
+```
+
+Enter the student ID, name and department, then click **Create Student**. Type a course code like AII003 and click **Add Course**. To remove a course, select it in the list and click **Drop Course**.
+
+The form works with one student at a time. Starting a new student or closing the window clears the current record.
+
 \## How to Run
 
 
