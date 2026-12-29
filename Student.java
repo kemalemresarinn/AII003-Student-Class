@@ -28,6 +28,10 @@ public class Student {
         return department;
     }
 
+    public List<String> getCourses() {
+        return List.copyOf(courses);
+    }
+
     // Check if the course is already registered before adding it.
     public boolean registerCourse(String course) {
         if (courses.contains(course)) {
