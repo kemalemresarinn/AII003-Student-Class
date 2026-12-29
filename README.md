@@ -54,6 +54,8 @@ classDiagram
 
 &#x20;       +getDepartment() String
 
+&#x20;       +getCourses() List\~String\~
+
 &#x20;       +registerCourse(String course) boolean
 
 &#x20;       +dropCourse(String course) boolean
@@ -87,6 +89,28 @@ In the Main class, I create a student object and test the
 program by adding and removing courses.
 
 
+
+## Student API
+
+Run the API from the project folder with JDK 21.
+
+```bash
+javac Student.java StudentAPI.java
+java StudentAPI
+```
+
+Open http://127.0.0.1:8080/student to see the sample student. The server runs on this computer only. It uses its own Student object, so it does not share the GUI's course list.
+
+In a second terminal, try these commands in order. The request body is a plain course code.
+
+```bash
+curl -d AII003 http://127.0.0.1:8080/courses
+curl http://127.0.0.1:8080/courses
+curl -X PUT -d ENG202 http://127.0.0.1:8080/courses/AII003
+curl -X DELETE http://127.0.0.1:8080/courses/ENG202
+```
+
+POST adds AII003, GET lists it, PUT replaces it with ENG202 and DELETE drops ENG202. In Windows PowerShell, use `curl.exe` for these commands. Press Ctrl+C in the server terminal to stop it. Restarting clears the courses.
 
 ## Student GUI
 
